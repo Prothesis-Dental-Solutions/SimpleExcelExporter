@@ -5,7 +5,7 @@
   using SimpleExcelExporter.Annotations;
   using SimpleExcelExporter.Definitions;
 
-  public class Player
+  internal sealed class Player
   {
     [CellDefinition(CellDataType.Date)]
     [Header(typeof(PlayerRes), "DateOfBirthColumnName")]

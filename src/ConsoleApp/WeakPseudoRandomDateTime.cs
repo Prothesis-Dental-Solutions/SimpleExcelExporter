@@ -2,7 +2,7 @@
 {
   using System;
 
-  public class WeakPseudoRandomDateTime
+  internal sealed class WeakPseudoRandomDateTime
   {
     private readonly DateTime _start;
     private readonly Random _gen;
