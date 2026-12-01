@@ -19,7 +19,7 @@ The generated files open in:
 dotnet add package SimpleExcelExporter
 ```
 
-Target framework: **.NET 8**.
+Target framework: **.NET 10**. Version 1.5.0 is the last one for .NET 8.
 
 ## Two ways to use it
 
