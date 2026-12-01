@@ -3,7 +3,7 @@ namespace ConsoleApp
   using System.Collections.Generic;
   using SimpleExcelExporter.Annotations;
 
-  public class Group
+  internal sealed class Group
   {
     private ICollection<Person>? _persons;
 

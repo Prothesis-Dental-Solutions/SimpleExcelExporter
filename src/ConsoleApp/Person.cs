@@ -4,7 +4,7 @@ namespace ConsoleApp
   using SimpleExcelExporter.Annotations;
   using SimpleExcelExporter.Definitions;
 
-  public class Person
+  internal sealed class Person
   {
     [CellDefinition(CellDataType.String)]
     [Header(typeof(PlayerRes), "PlayerNameColumnName")]

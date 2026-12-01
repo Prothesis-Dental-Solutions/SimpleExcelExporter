@@ -3,7 +3,7 @@
   using SimpleExcelExporter.Annotations;
   using SimpleExcelExporter.Definitions;
 
-  public class Child
+  internal sealed class Child
   {
     [CellDefinition(CellDataType.String)]
     [Header(typeof(ChildOfPlayerRes), "ChildFirstName", nameof(HeaderFirstName))]
