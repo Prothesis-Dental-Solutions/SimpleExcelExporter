@@ -3,7 +3,7 @@
   using System.Collections.Generic;
   using SimpleExcelExporter.Annotations;
 
-  public class Team
+  internal sealed class Team
   {
     private ICollection<Player>? _players;
 

@@ -11,7 +11,7 @@ namespace ConsoleApp
   using SimpleExcelExporter.Definitions;
 
   [SuppressMessage("Security", "CA5394:Do not use insecure randomness", Justification = "Weak pseudo-random numbers aren't used in a security-sensitive manner")]
-  public static class Program
+  internal static class Program
   {
     public static void Main()
     {
