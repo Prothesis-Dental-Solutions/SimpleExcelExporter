@@ -6,6 +6,9 @@ on:
 
 permissions:
   contents: write
+  # Required by NuGet Trusted Publishing: the job requests a GitHub OIDC token
+  # that nuget.org exchanges for a short-lived (1h) API key.
+  id-token: write
 
 jobs:
   publish:
@@ -47,9 +50,18 @@ jobs:
     - name: Pack
       run: dotnet pack --no-build --configuration release
 
+    # Trusted Publishing: no long-lived API key stored in repo secrets.
+    # The matching policy on nuget.org is bound to this repo + release.yml.
+    # `user` is the nuget.org profile name (not the package-owner organization).
+    - name: NuGet login (Trusted Publishing)
+      uses: NuGet/login@v1
+      id: nuget-login
+      with:
+        user: Yanal
+
     - name: Push to NuGet
       env:
-        NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
       run: dotnet nuget push --api-key "$NUGET_API_KEY" --skip-duplicate --source https://api.nuget.org/v3/index.json src/SimpleExcelExporter/bin/release/SimpleExcelExporter.*.nupkg
 
     - name: Create GitHub Release
